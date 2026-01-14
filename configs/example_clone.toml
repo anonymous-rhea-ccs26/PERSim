@@ -1,0 +1,26 @@
+# Clone-and-Write pre-copy (still memory-only encryption)
+schema      = "persim-config/v1"
+attack      = "clone"
+pattern     = "smart"              # "smart" requires params.bytes and params.frac
+cipher      = "chacha20"
+input_root  = "${PERSIM_ROOT}/sample_data"
+output_root = "${PERSIM_ROOT}/out/cloned_tree"
+chunk_size  = 1048576
+
+[key]
+# key_file = "./out/key.bin"
+
+[params]
+bytes = 1048576    # "Fast" front portion before smart partitions
+frac  = 25         # Encrypt 25% from the start of each of 10 partitions of the remainder
+
+[traversal]
+follow_symlinks   = false
+max_depth         = -1
+exclude_glob      = []
+exclude_dir       = []
+dedupe_hardlinks  = true
+preserve_sparse   = false
+
+[dataset]
+hash_mode = "listing"

@@ -1,0 +1,33 @@
+# Direct mode: device "spray" (REAL DEVICE WRITES — use a disposable device)
+schema  = "persim-config/v1"
+attack  = "direct"
+pattern = "spray"
+cipher  = "aes-cbc"       # CBC bursts are truncated to lcm(16, logical_sector)
+
+chunk_size = 1048576      # 1 MiB
+
+[direct]
+input_dir = "${PERSIM_ROOT}/sample_data"
+device    = "/dev/loop7"  # <- set to your $LOOPDEV
+
+[direct.spray]
+# T bursts of N bytes each; N must be a multiple of the device logical sector.
+bursts            = 8
+bytes             = 1048576        # 1 MiB; OK for typical 512B sectors
+range_start_block = 2048           # skip first 1 MiB (2048 * 512)
+range_end_block   = 2097152        # = SIZE/512 (for 1 GiB example)
+
+[key]
+# Optional: pin a 32-byte binary key so results are reproducible
+# key_file = "./out/key.bin"
+
+[traversal]
+follow_symlinks   = false
+max_depth         = -1
+exclude_glob      = []
+exclude_dir       = []
+dedupe_hardlinks  = true
+preserve_sparse   = false
+
+[dataset]
+hash_mode = "listing"

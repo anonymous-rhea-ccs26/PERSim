@@ -1,0 +1,29 @@
+# Minimal overwrite example (memory-only encryption)
+schema      = "persim-config/v1"
+attack      = "overwrite"           # overwrite | clone | direct
+pattern     = "full"                # full|fast|skipstep|smart|animagus (not spray here)
+cipher      = "aes-ctr"             # aes-ctr|aes-cbc|chacha20
+input_root  = "${PERSIM_ROOT}/sample_data"	# directory tree to process
+chunk_size  = 1048576               # bytes; 1 MiB default (min 16 KiB, max 64 MiB)
+
+[key]
+# Optional. If provided, MUST be a 32-byte binary file (not hex).
+# key_file = "./out/key.bin"
+
+[params]
+# Not used for "full" pattern. For other patterns:
+# bytes = 1048576
+# skip  = 4096
+# frac  = 30           # for "smart"
+# animagus_frac = 50   # for "animagus" (percent of 4 KiB page to encrypt)
+
+[traversal]
+follow_symlinks   = false
+max_depth         = -1
+exclude_glob      = []   # e.g., ["*.iso"]
+exclude_dir       = []   # e.g., ["node_modules"]
+dedupe_hardlinks  = true
+preserve_sparse   = false
+
+[dataset]
+hash_mode = "listing"    # "listing" or "content"
